@@ -677,6 +677,12 @@ button{font-family:var(--font-body);cursor:pointer;border:none;background:none;c
 .mk-footer .ft-lang a{background:none;border:0;padding:0;font-size:12px;color:var(--mk-muted);cursor:pointer}
 .mk-footer .ft-lang a.on{color:var(--mk-ink);font-weight:700}
 .mk-footer .ft-lang a:hover{color:var(--mk-primary)}
+.mk-footer .ft-biz{padding:0 max(20px,calc((100% - var(--maxw))/2 + 15px)) 18px;font-size:12.5px;color:var(--mk-muted);line-height:1.8}
+.mk-footer .ft-biz p{margin:0}
+.mk-footer .ft-biz p>span+span::before{content:"|";margin:0 8px;color:var(--mk-line)}
+.mk-footer .ft-biz a{display:inline;padding:0;font-size:inherit;color:inherit}
+.mk-footer .ft-biz a:hover{color:var(--mk-primary)}
+@media(max-width:860px){.mk-footer .ft-biz p>span{display:block}.mk-footer .ft-biz p>span+span::before{display:none}}
 @media(max-width:860px){.mk-footer .wrap{grid-template-columns:1fr 1fr}.mk-footer .brand{grid-column:1/-1}}
 
 /* ---------- toast ---------- */
