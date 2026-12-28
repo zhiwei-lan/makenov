@@ -72,12 +72,14 @@
       if (e.childElementCount === 0 && getComputedStyle(e).color === 'rgb(87, 154, 255)') e.style.setProperty('color', '#3fd0ac', 'important');
     });
     // 11/22 남은 리캐치 링크 정리: 리본 카드 → How We Work 탭, 로그인 → kr.makenov.com
-    Array.prototype.forEach.call(document.querySelectorAll('a[href*="recatch.cc"]'), function (a) {
+    // 12/28 리본 카드 링크가 없는 페이지(/ko/growth·/ko/marketing)로 바뀌어 있어 data-mk-tab(1·2)도 받는다
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="recatch.cc"], a[data-mk-tab]'), function (a) {
       var h = a.getAttribute('href') || '';
       if (/app\.recatch\.cc\/login/.test(h)) { a.href = 'https://kr.makenov.com/mypage.html'; a.target = '_blank'; a.rel = 'noopener'; return; }
-      var tab = /\/ko\/growth/.test(h) ? 1 : /\/ko\/marketing/.test(h) ? 2 : -1;
+      var tab = a.dataset.mkTab ? +a.dataset.mkTab : /\/ko\/growth/.test(h) ? 1 : /\/ko\/marketing/.test(h) ? 2 : -1;
       if (tab < 0 || a.dataset.mkFixed) return;
       a.dataset.mkFixed = '1';
+      a.removeAttribute('target');
       a.setAttribute('href', '#go=steps');
       a.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();

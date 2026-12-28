@@ -7,13 +7,49 @@
 #   makenov.com     → 기존 PHP(CI4) 사이트 그대로, 루트 = <repo>/public
 #                     API(/rest/v1, /auth/v1, /functions/v1, /storage/v1)·/admin/·/uploads·/rss.xml·/deploy-check 담당
 #                     페이지 주소(html)는 언어 사이트로 301
+#                     단, / · /ko/ · /ko/{ai,inbound,meeting,pricing,cases,column}/ · /_mk/ · /_ext/ 는
+#                     새 정적 홈페이지(<repo>/home)를 직접 서빙 (2026-12-28)
+#
+# <repo> = 서버 레포 경로: /opt/1panel/www/sites/makenov.vigo.co.kr/index
+#          (PHP 컨테이너 안에서는 /www/sites/makenov.vigo.co.kr/index) — 실제 설정에 맞게 바꿔 쓴다.
 #
 # 언어 사이트 3개는 1Panel 기본 정적 사이트 설정이면 충분하다 (try_files $uri $uri/ =404).
 # 아래는 makenov.com 사이트의 server{} 안 `location /` 자리에 넣는 규칙이다. PHP location 은 기존 그대로.
+#
+# ⚠ 새 홈페이지 첫 화면은 .mjs 모듈을 쓴다. nginx 가 .mjs 를 application/octet-stream 으로 보내면
+#    화면이 뜨지 않는다 → text/javascript (또는 application/javascript) 로 나가는지 확인하고,
+#    아니면 mime.types 의 javascript 줄에 mjs 를 추가한다 (예: text/javascript js mjs;).
 
     # 검색엔진 소유확인 파일은 리다이렉트 예외
     location = /google17861e0b4b6f5a98.html { try_files $uri =404; }
     location = /naver6bbd9863e5f526a16ff68dfcec96b5ef.html { try_files $uri =404; }
+
+    # ── 새 홈페이지 (정적, <repo>/home) ──
+
+    # 첫 화면은 /ko/ 로. ?raw=1 은 기존처럼 public/index.html 원문 (관리자 SEO 탭)
+    location = / {
+        if ($arg_raw != "") { rewrite ^ /index.html last; }
+        return 302 /ko/;
+    }
+
+    location = /ko { return 301 /ko/; }
+
+    # /ko/ 도 새 홈페이지. ?raw=1 은 기존처럼 public/ko/index.html 원문
+    location = /ko/ {
+        if ($arg_raw != "") { rewrite ^ /ko/index.html last; }
+        root <repo>/home;
+        try_files /ko/index.html =404;
+    }
+
+    # 하위 페이지 (이 규칙이 기존 ^/ko/(.*)$ 보다 먼저 와야 합니다)
+    location ~ ^/ko/(ai|inbound|meeting|pricing|cases|column)(/.*)?$ {
+        root <repo>/home;
+        try_files $uri $uri/index.html =404;
+    }
+
+    # 새 홈페이지 자산
+    location ^~ /_mk/  { root <repo>/home; try_files $uri =404; }
+    location ^~ /_ext/ { root <repo>/home; try_files $uri =404; expires 30d; }
 
     # 옛 언어 경로 → 언어 호스트 (?raw=1 은 관리자 SEO 탭이 같은 origin 에서 원문을 읽는 용도라 예외)
     location ~ ^/ko/(.*)$ { if ($arg_raw = "") { return 301 https://kr.makenov.com/$1$is_args$args; } try_files $uri =404; }
@@ -22,7 +58,7 @@
     location / {
         # 페이지만 vn 으로 (API·assets·uploads·admin·rss·deploy-check 는 그대로 CI4/정적)
         if ($arg_raw = "") {
-            rewrite ^/$ https://vn.makenov.com/ permanent;
+            rewrite ^/$ https://vn.makenov.com/ permanent;    # 위 location = / 가 먼저 잡으므로 실제로는 실행되지 않음(그대로 둬도 됨)
             rewrite ^/maker\.html$ https://kr.makenov.com/maker.html permanent;        # 공급사 안내(한국어 전용)
             rewrite ^/((products|companies|columns)/.*)$ https://vn.makenov.com/$1 permanent;
             rewrite ^/([A-Za-z0-9_-]+\.html)$ https://vn.makenov.com/$1 permanent;
@@ -33,9 +69,21 @@
     # /admin/ 은 위 rewrite 에 걸리지 않는다(경로가 /admin/ 로 시작, html 단일 파일 패턴 아님). 그대로 makenov.com/admin/ 에서 동작.
 
 # 확인
-#   curl -sI https://kr.makenov.com/products.html | head -1                # 200 (정적 사이트)
+#   curl -sI https://makenov.com/ | grep -iE '^HTTP|^location'            # 302, location: /ko/
+#   curl -s  https://makenov.com/ko/ | grep -o '<title>[^<]*</title>'     # 메이크노브 MAKENOV ㅣ 베트남 바이어의 반응으로 확인하는 진출 가능성
+#   curl -sI https://makenov.com/ko/ | head -1                             # 200
+#   curl -sI https://makenov.com/ko/pricing/ | head -1                     # 200
+#   curl -sI https://makenov.com/ko/cases/firessak/ | head -1              # 200
+#   curl -sI https://makenov.com/_mk/page.js | head -1                     # 200
+#   curl -sI "https://makenov.com/_ext/framerusercontent.com/sites/4IEoaVHujzp6wss56N48J3/script_main.DSxCLxSk.mjs" | grep -i content-type   # javascript
+#
+#   # 기존 동작 유지 확인
+#   curl -sI "https://makenov.com/?raw=1" | head -1                        # 200 (public/index.html 원문)
+#   curl -sI "https://makenov.com/ko/?raw=1" | head -1                     # 200 (public/ko/index.html 원문)
 #   curl -sI https://makenov.com/ko/products.html | grep -i location       # → https://kr.makenov.com/products.html
 #   curl -sI https://makenov.com/products.html | grep -i location          # → https://vn.makenov.com/products.html
 #   curl -sI https://makenov.com/rest/v1/products | head -1                # 401 (API 는 그대로)
 #   curl -sI https://makenov.com/admin/ | head -1                          # 200
+#   curl -s  https://makenov.com/deploy-check                              # deploy-check-NN
+#   curl -sI https://kr.makenov.com/products.html | head -1                # 200 (정적 사이트)
 #   curl -s  https://kr.makenov.com/robots.txt                             # Sitemap: https://kr.makenov.com/sitemap.xml
