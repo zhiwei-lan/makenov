@@ -206,6 +206,10 @@ const Admin = {
     localStorage.setItem('mk_maker_leads', JSON.stringify(Store.allMakerLeads().filter(l=>l.id!==id)));
   },
 
+  /* ---- 새 홈페이지 문구 (settings key='home2', 로컬 모드) ---- */
+  loadHome2(){ try{ return JSON.parse(localStorage.getItem('mk_home2_override')||'{}') || {}; }catch(e){ return {}; } },
+  saveHome2(map){ localStorage.setItem('mk_home2_override', JSON.stringify(map || {})); return map; },
+
   /* ---- 유통 파트너 등급 (VIP 승격) ---- */
   _tiers(){ try{ return JSON.parse(localStorage.getItem('mk_buyer_tier')||'{}'); }catch(e){ return {}; } },
   tier(email){ return this._tiers()[email] || 'verified'; },
@@ -216,6 +220,6 @@ const Admin = {
 
   /* ---- 초기화 ---- */
   resetContent(){
-    ['mk_products_override','mk_columns_override','mk_spotlight_override','mk_faqs_override','mk_settings_override','mk_notices_override'].forEach(k=>localStorage.removeItem(k));
+    ['mk_products_override','mk_columns_override','mk_spotlight_override','mk_faqs_override','mk_settings_override','mk_notices_override','mk_home2_override'].forEach(k=>localStorage.removeItem(k));
   },
 };

@@ -686,6 +686,23 @@ Object.assign(Admin, {
     if(error) throw new Error('SEO 저장 실패: ' + error.message);
   },
 
+  /* ---- 새 홈페이지 문구 ----
+     settings 의 key='home2' 한 줄.
+     { faq:{ ai:[[질문,답]...], inbound:[...], meeting:[...] }, cards:{ slug:'사진 위 문구' } }
+     home/_mk/cms.js 가 읽어 서비스 FAQ·사례 카드에 덮어쓴다(빈 값은 사이트 기본 문구). */
+  async loadHome2(){
+    const { data, error } = await SB.from('settings').select('*').eq('key','home2').maybeSingle();
+    if(error) throw new Error('새 홈페이지 설정을 불러오지 못했습니다: ' + error.message);
+    return (data && data.value) || {};
+  },
+  async saveHome2(map){
+    const { error } = await SB.from('settings').upsert({
+      key:'home2', value:map, updated_at:new Date().toISOString(),
+    });
+    if(error) throw new Error('새 홈페이지 저장 실패: ' + error.message);
+    return map;
+  },
+
   /* ---- FAQ CRUD ---- */
   async upsertFaq(f){
     const { error } = await SB.from('faqs').upsert({

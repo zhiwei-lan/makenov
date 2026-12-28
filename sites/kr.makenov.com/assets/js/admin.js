@@ -444,7 +444,7 @@ function imgSrc(v){
 /* ---------- 사이드바 · 탭 ---------- */
 /* ⚠ 탭을 새로 만들면 NAV 와 여기 둘 다에 넣어야 한다.
    여기 빠지면 메뉴는 보이는데 눌러도 화면이 hidden 인 채로 남는다 (SEO 탭에서 실제로 겪음) */
-const TABS = ['dash','meet','inq','leads','buyers','aff_campaigns','aff_leads','aff_withdrawals','aff_marketers','aff_settings','products','companies','columns','faq','notices','copy','seo','admins','settings'];
+const TABS = ['dash','meet','inq','leads','buyers','aff_campaigns','aff_leads','aff_withdrawals','aff_marketers','aff_settings','products','companies','columns','home2','faq','notices','copy','seo','admins','settings'];
 const NAV = [
   { id:'dash',     label:'대시보드', title:'대시보드',      desc:'플랫폼 현황 한눈에 보기' },
   { id:'inq',      label:'문의함',   title:'문의함',        desc:'미팅 신청 · 고객센터 1:1 문의 · 예전 견적 문의를 한곳에서' },
@@ -459,6 +459,7 @@ const NAV = [
   { id:'products', label:'제품',     title:'제품 관리',      desc:'등록·수정 시 사이트에 즉시 반영' },
   { id:'companies',label:'공급사',   title:'공급사(기업) 관리', desc:'제조사·브랜드 기업정보. 제품 수정 화면에서 이 공급사를 연결합니다' },
   { id:'columns',  label:'칼럼',     title:'칼럼 관리',      desc:'인사이트 글 작성 및 발행' },
+  { id:'home2',    label:'새 홈페이지', title:'새 홈페이지', desc:'makenov.com/ko/ 새 홈페이지 — 상담 접수 · 서비스 FAQ · 사례 카드 문구 (admin-home2.js)' },
   { id:'faq',      label:'FAQ',      title:'FAQ 관리',       desc:'고객센터·제품 홈의 FAQ. 랜딩(홈) FAQ 는 카피 탭 > 홈(랜딩)' },
   { id:'notices',  label:'공지사항', title:'공지사항 관리',   desc:'고객센터 공지 게시판 (신제품·업데이트 소식)' },
   { id:'copy',     label:'카피',     title:'카피 수정',      desc:'사이트 문구를 코드 수정 없이 고칩니다' },
@@ -474,8 +475,9 @@ function renderNav(){
   const inqs = ADM.inqs;
   if(inboxMeet === null && !window._inboxLoading){ window._inboxLoading = 1; inboxLoadMeet().then(()=>{ renderNav(); if(curTab==='inq') renderInq(); if(curTab==='dash') renderDash(); }); }
   const newCnt = inboxNewCount();                                            // 미팅 신청 + 고객센터 문의 + 예전 견적 문의의 신규
-  const newLeads = ADM.leads.filter(l=>l.cat!=='support' && Admin.leadMeta(l.id).status==='new').length;
-  const counts = { inq:newCnt||'', leads:newLeads||'', buyers:ADM.buyers.length||'',
+  const newLeads = ADM.leads.filter(l=>l.cat!=='support' && !isHome2Lead(l) && Admin.leadMeta(l.id).status==='new').length;
+  const newHome2 = ADM.leads.filter(l=>isHome2Lead(l) && Admin.leadMeta(l.id).status==='new').length;
+  const counts = { inq:newCnt||'', leads:newLeads||'', home2:newHome2||'', buyers:ADM.buyers.length||'',
                    products:MK_PRODUCTS.length, companies:MK_COMPANIES.length, columns:MK_COLUMNS.length,
                    faq:(typeof MK_FAQ!=='undefined'?MK_FAQ.length:''),
                    notices:(typeof MK_NOTICES!=='undefined'?MK_NOTICES.length:''), dash:'', settings:'',
@@ -486,9 +488,9 @@ function renderNav(){
     `<div class="grp">미팅 펀딩</div>` +
     NAV.filter(n=>n.grp==='meet').map(n=>navBtn(n,counts)).join('') +
     `<div class="grp">콘텐츠</div>` +
-    NAV.slice(9,14).map(n=>navBtn(n,counts)).join('') +
+    NAV.slice(9,15).map(n=>navBtn(n,counts)).join('') +
     `<div class="grp">시스템</div>` +
-    NAV.slice(14).filter(n=>!n.grp).map(n=>navBtn(n,counts)).join('') +
+    NAV.slice(15).filter(n=>!n.grp).map(n=>navBtn(n,counts)).join('') +
     /* 제휴(CTV)는 맨 아래에 접어 둔다(2026-10-03 사용자 요청). 제휴 탭을 보고 있으면 자동으로 펼친다.
        접혀 있어도 처리할 건(리드 승인 대기 + 출금 신청)이 있으면 제목 옆에 합계를 보여 준다. */
     (() => {
@@ -521,6 +523,7 @@ function showTab(name){
   curTab = name;
   if(name==='meet' && typeof renderMeet==='function'){ meetEdit = null; renderMeet(); }
   if(name.startsWith('aff_') && typeof renderAff==='function'){ affSub = name.slice(4); affEditPid = null; affDetailId = null; renderAff(); }
+  if(name==='home2' && typeof renderHome2==='function'){ renderHome2(); }
   TABS.forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden', x!==name));
   const n = NAV.find(x=>x.id===name) || NAV[0];
   document.getElementById('pg-title').textContent = n.title;
@@ -538,6 +541,7 @@ function renderAll(){
   renderNav(); renderDash();
   renderInq(); renderLeads(); renderBuyers(); renderProducts(); renderCompanies(); renderColumns(); renderFaqTab(); renderNotices(); renderCopy(); renderSeo(); renderAdmins(); renderSettings();
   if(typeof renderAff==='function') renderAff();
+  if(typeof renderHome2==='function') renderHome2();
   showTab(curTab);
 }
 
@@ -545,9 +549,11 @@ function renderAll(){
    1-B. 입점 문의 (maker.html 랜딩 접수분)
    ============================================================ */
 const LEAD_ST = { new:'신규', contacted:'연락함', onboarding:'등록 진행', done:'입점 완료', drop:'보류' };
+/* 새 홈페이지(makenov.com/ko/) 상담 폼이 넣은 문의 — '새 홈페이지' 탭에서 따로 본다 (admin-home2.js) */
+const isHome2Lead = l => /^홈페이지/.test(String((l && l.cat) || ''));
 
 function renderLeads(){
-  const leads = ADM.leads.filter(l=>l.cat!=='support');   // 고객센터 1:1 문의(cat:'support')는 문의함에서 본다
+  const leads = ADM.leads.filter(l=>l.cat!=='support' && !isHome2Lead(l));   // 고객센터 1:1 문의(cat:'support')는 문의함에서, 새 홈페이지 접수는 새 홈페이지 탭에서 본다
   const cnt = k => leads.filter(l=>Admin.leadMeta(l.id).status===k).length;
 
   document.getElementById('tab-leads').innerHTML = `
@@ -566,7 +572,7 @@ function catLabel(id){
 }
 function exportLeadsCsv(){
   const rows = [['접수일','회사명','담당자','연락처','이메일','홈페이지','카테고리','제품소개','상태','메모']];
-  ADM.leads.filter(l=>l.cat!=='support').forEach(l=>{
+  ADM.leads.filter(l=>l.cat!=='support' && !isHome2Lead(l)).forEach(l=>{
     const m = Admin.leadMeta(l.id);
     rows.push([l.createdAt, l.company, l.name, l.tel, l.email, l.site||'', catLabel(l.cat),
                String(l.message).replace(/\r?\n/g,' '), LEAD_ST[m.status]||m.status, m.memo||'']);
