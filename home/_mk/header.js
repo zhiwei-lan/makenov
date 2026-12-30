@@ -1,5 +1,5 @@
 // 메이크노브 오버레이: 헤더 가운데 메뉴를 makenov.com(kr) 메뉴로 교체
-// 리캐치 메뉴 6개(드롭다운 4개 포함)는 숨기고 같은 자리에 같은 글꼴로 새 메뉴를 넣는다
+// 기존 메뉴 6개(드롭다운 4개 포함)는 숨기고 같은 자리에 같은 글꼴로 새 메뉴를 넣는다
 (function () {
   var BASE = 'https://kr.makenov.com/';
   // 11/22 카테고리: MAKENOV AI 중심 (한국 기업용). 하위 페이지가 아직 없는 메뉴는 메인의 해당 섹션으로 스크롤
@@ -17,7 +17,7 @@
   ];
   var OLD = ['전문가 서비스', 'CRM 솔루션', 'AX 기업 교육', '고객 사례', '가격 안내', '블로그 및 자료'];
 
-  // 리캐치 메뉴 줄이 헤더 변형(상단·스크롤 시 뜨는 바 등)마다 따로 있어서, 푸터를 뺀 모든 곳에서 교체 (11/22)
+  // 기존 메뉴 줄이 헤더 변형(상단·스크롤 시 뜨는 바 등)마다 따로 있어서, 푸터를 뺀 모든 곳에서 교체 (11/22)
   function replaceGroup(parent, boxes, sample) {
     if (!parent.querySelector(':scope > .mk-nav')) {
       var cs = getComputedStyle(sample);
@@ -68,7 +68,7 @@
   }
 
 
-  // 모바일 햄버거 메뉴 패널: 리캐치 메뉴 목록(CRM 솔루션·전문가 서비스…)을 숨기고 메이크노브 메뉴로 (11/22)
+  // 모바일 햄버거 메뉴 패널: 기존 메뉴 목록(CRM 솔루션·전문가 서비스…)을 숨기고 메이크노브 메뉴로 (11/22)
   var PANEL_KEYS = ['CRM 솔루션', '전문가 서비스', '가격 안내', '회사'];
   function cleanStray() {
     Array.prototype.forEach.call(document.querySelectorAll('.mk-mnav'), function (n) {
@@ -170,12 +170,12 @@
     groups.forEach(function (g, parent) { if (g.boxes.length >= 3) replaceGroup(parent, g.boxes, g.sample); });
   }
 
-  // 리캐치 '아테나는 해외 고객을 만나는 방식을 다시 설계합니다' + 단계 섹션 삭제 (사용자 지시 11/21)
+  // 기존 '아테나는 해외 고객을 만나는 방식을 다시 설계합니다' + 단계 섹션 삭제 (사용자 지시 11/21)
   var DEL = [/* 다이얼 섹션은 11/22 기술 소개로 되살림 */ 'framer-tsz1qd', 'framer-a8pvj6'];  // a8pvj6 = B2B End-to-end 섹션(11/21 삭제)  // tsz1qd = 누적 투자 130억원 섹션(11/21 삭제)
   if (!document.getElementById('mk-del-css')) {
     var st = document.createElement('style'); st.id = 'mk-del-css';
     st.textContent = DEL.map(function (c) { return '.framer-O9Wp2>.' + c; }).join(',') + '{display:none!important}' +
-      '.framer-dvl7ij>.framer-18irwvz{display:none!important}';  // 11/22 마지막 CTA 아래 리캐치 점선 지구본(Frame 26) 삭제(사용자)
+      '.framer-dvl7ij>.framer-18irwvz{display:none!important}';  // 11/22 마지막 CTA 아래 기존 점선 지구본(Frame 26) 삭제(사용자)
     document.head.appendChild(st);
   }
 
@@ -191,7 +191,7 @@
   });
 
 
-  // 11/22 사용자: "로고 너무 작다" → 헤더 로고(리캐치 자리 이미지 q34N8…, 높이 14px)를 1.6배로, 왼쪽 기준
+  // 11/22 사용자: "로고 너무 작다" → 헤더 로고(기존 자리 이미지 q34N8…, 높이 14px)를 1.6배로, 왼쪽 기준
   if (!document.getElementById('mk-logo-css')) {
     var lc = document.createElement('style'); lc.id = 'mk-logo-css';
     lc.textContent = '@media (min-width:1000px){.framer-1g63ryx img[src*="q34N8hDGnGX6TfoxziKNNoTNgQ"]{scale:1.6;transform-origin:left center}' +

@@ -1,5 +1,5 @@
 // 메이크노브 오버레이: 히어로 하단 모션
-// 리캐치 지구본(3D·아크·라벨·인물)을 숨기고, 파란 글로우 위로
+// 기존 지구본(3D·아크·라벨·인물)을 숨기고, 파란 글로우 위로
 // "베트남 바이어 반응 카드"가 아래에서 하나씩 올라오는 모션으로 교체
 (function () {
   var CARDS = [
@@ -15,7 +15,7 @@
 
   var CSS = [
     '.mk-hide{visibility:hidden!important}',
-    // 11/25 리캐치 3D 지구본(WebGL): visibility만으론 실제 크롬에서 캔버스가 다시 보여서 아예 뺌
+    // 11/25 기존 3D 지구본(WebGL): visibility만으론 실제 크롬에서 캔버스가 다시 보여서 아예 뺌
     '.framer-mio5gj-container,.framer-mio5gj-container canvas{display:none!important}',
     '.framer-1u4zj14{display:none!important}',  // 히어로 3번째 줄(두 줄로 합침, 11/21)
     '.mk-stage{position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none;z-index:2;font-family:"Pretendard","Pretendard Variable",-apple-system,sans-serif}',
@@ -87,7 +87,7 @@
     document.head.appendChild(st);
   }
 
-  function hideRecatchGlobe(wrap) {
+  function hideBaseGlobe(wrap) {
     var g = wrap.querySelector('[data-framer-name="Group 1471"]');
     if (g) g.classList.add('mk-hide');
     var globe = wrap.querySelector('[class*="-container"]');
@@ -116,8 +116,8 @@
     var wrap = document.querySelector('[data-framer-name="Globe Wrap"]');
     if (!wrap) return;
     injectCss();
-    hideRecatchGlobe(wrap);
-    // 11/21 사용자 지시로 반응 카드 모션 삭제 (리캐치 지구본은 계속 숨김, 파란 글로우만 남김)
+    hideBaseGlobe(wrap);
+    // 11/21 사용자 지시로 반응 카드 모션 삭제 (기존 지구본은 계속 숨김, 파란 글로우만 남김)
     // 빈 공간 줄이기: 지구본 자리(높이를 정하는 요소)를 버튼 아래 여백만큼으로 축소
     if (heroCube()) { var hh = wrap.closest('[data-framer-name="Hero"]'); if (hh) hh.style.height = ''; }
     shrinkHero(wrap);

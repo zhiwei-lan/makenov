@@ -784,7 +784,7 @@
       '<section class="wrap faq"><div class="ct"><h2>' + l.eyebrow + ' FAQ</h2></div><div class="ls">' + l.faq.map(function (f) {
         return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div></section>' +
       '<div class="sv">' + RCTA + '</div></main>';
-    // ── 12/22 시안 B(datarize /ai)·C(recatch /ko/sales): body data-variant="b|c" 일 때만 (draft/ai-b.html·ai-c.html) ──
+    // ── 12/22 시안 B(datarize /ai)·C(기존 /ko/sales): body data-variant="b|c" 일 때만 (draft/ai-b.html·ai-c.html) ──
     var VR = document.body.getAttribute('data-variant');
     if ((page === 'ai' || page === 'inbound' || page === 'meeting') && (VR === 'b' || VR === 'c')) {
       var LG = ['firessak', 'wats', 'frt-robotics', 'autolabs', 'blanc', 'sekwang', 'jimbo', 'jct', 'dongjin'];
@@ -827,7 +827,7 @@
           b: '<section class="bh hb"><div class="wrap">' + HTX + HBT + '<div class="hb-w"><div class="hb-bar"><i></i><i></i><i></i></div><div class="hb-in"><ul>' +
              ['홈', '✦ MAKENOV AI', '시장 적합도', '영업자료 현지화', '바이어 문의', '리포트'].map(function (x, i) { return '<li' + (i === 1 ? ' class="on"' : '') + '>' + x + '</li>'; }).join('') +
              '</ul><div class="hb-c"><em>✦</em><b>어떤 제품의 베트남 진출을 확인해 볼까요?</b><div class="hb-q">스킨부스터, 베트남 시장 적합도 분석해 줘.<u></u><span>↑</span></div><div class="hb-ch"><span>시장 적합도</span><span>현지 가격대</span><span>바이어 문의</span></div></div></div></div></div></section>',
-          // recatch 메인 히어로: 어두운 바탕·바뀌는 지역 칩·아래 빛 지평선과 도시 점
+          // 기존 메인 히어로: 어두운 바탕·바뀌는 지역 칩·아래 빛 지평선과 도시 점
           c: '<section class="hc"><div class="wrap"><h1>지금 우리 제품을 찾는,<br><span class="hc-chip"><i><svg viewBox="0 0 30 20" width="1.1em" height=".75em"><rect width="30" height="20" fill="#da251d"/><path d="M15 4l1.8 5.4h5.7l-4.6 3.4 1.8 5.4-4.7-3.4-4.7 3.4 1.8-5.4-4.6-3.4h5.7z" fill="#ff0"/></svg></i><b><s>호치민</s><s>하노이</s><s>다낭</s><s>호치민</s></b></span> 바이어가<br>먼저 찾아오도록</h1><p>베트남 시장 적합도 분석부터 영업자료 현지화, 바이어 문의까지<br>MAKENOV AI가 하나로 연결합니다.</p>' + HBT + '</div>' +
              '<div class="hc-g">' + [['하노이', 56, 6], ['하이퐁', 66, 9], ['다낭', 44, 13], ['호치민', 34, 22], ['빈즈엉', 60, 20], ['껀터', 24, 30]].map(function (x) { return '<span style="left:' + x[1] + '%;top:' + x[2] + '%"><i></i>' + x[0] + '</span>'; }).join('') + '</div></section>'
         }[HV];
@@ -859,7 +859,7 @@
              '<div class="bf-p"><div class="bf-l">' + ['이커머스 판매', '수입·통관', '현지 통계', '우리 기업 자료'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
              '<div class="bf-c"><b>MAKENOV AI</b><div>' + [['chart', '적합도'], ['doc', '현지화'], ['chat', '문의'], ['db', '매칭']].map(function (x) { return '<span>' + ic(x[0]) + '<small>' + x[1] + '</small></span>'; }).join('') + '</div></div>' +
              '<div class="bf-r">' + ['시장 적합도 리포트', '베트남어 영업자료', '바이어 문의'].map(function (x, i) { return '<span class="r' + i + '">' + x + '</span>'; }).join('') + '</div></div></div></section>',
-          // recatch 그로스랩 'ALLBOUND': 어두운 판·반원 궤도 위 노드·가운데 아래 원
+          // 기존 그로스랩 'ALLBOUND': 어두운 판·반원 궤도 위 노드·가운데 아래 원
           c: '<section class="bg"><div class="wrap"><span class="bg-e">Market Fit · Localization · Inbound</span><h2>MAKENOV AI는 바이어를 만나는 전 과정을 봅니다.</h2><p>시장 분석 하나, 자료 하나로 끝나지 않습니다.<br>시장 데이터부터 영업자료, 바이어 문의와 검증까지 이어서 봐야 바이어가 찾아옵니다.</p>' +
              '<div class="bg-p"><div class="bg-o o1"></div><div class="bg-o o2"></div><div class="bg-o o3"></div>' +
              [['이커머스 판매', 172], ['수입·통관', 152], ['현지 통계', 132], ['시장 적합도', 112], ['가격·강점', 90], ['영업자료 현지화', 68], ['바이어 문의', 46], ['AI 매칭', 26], ['바이어 검증', 8]].map(function (x) {
@@ -911,7 +911,7 @@
           // datarize 홈 '고객 사례': 숫자 3칸 + 사진 카드 3개 + 전체 보기
           b: '<section class="cb2">' + '<div class="wrap">' + CH + '<div class="st3">' + KF.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
              '<div class="g3">' + ['firessak', 'wats', 'frt-robotics'].map(function (sl) { return pc(sl, 'pc'); }).join('') + '</div><div class="mo"><a href="/ko/cases/">진행 사례 전체 보기 →</a></div></div></section>',
-          // recatch 그로스랩 '실제 매출로 연결한 고객들': 큰 대표 카드 + 작은 사진 카드 4개
+          // 기존 그로스랩 '실제 매출로 연결한 고객들': 큰 대표 카드 + 작은 사진 카드 4개
           c: '<section class="cc2"><div class="wrap">' + CH + '<div class="kf2">' + KF.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>' +
              '<a class="ft" href="/ko/cases/firessak/"><div class="tx"><img class="lg" src="/_mk/img/story/logo-firessak.png" alt="라지"><small>라지 · 파이어싹 질식소화덮개</small><h3>' + ((MC.firessak || {}).q || '') + '</h3><span>바이어 연결 91건 · 사례 보기 →</span></div><div class="im"><img src="/_mk/img/story/firessak.webp" alt=""></div></a>' +
              '<div class="g4">' + ['wats', 'frt-robotics', 'jimbo', 'blanc'].map(function (sl) { return pc(sl, 'sm'); }).join('') + '</div><div class="mo"><a href="/ko/cases/">진행 사례 전체 보기 →</a></div></div></section>'
@@ -936,7 +936,7 @@
           a: '<section class="bw2"><div class="wrap"><div class="ct"><h2>찾아가는 영업이 아니라,<br>찾아오게 만드는 영업입니다</h2><p>우리 제품을 먼저 알리고, 관심 있는 바이어가 찾아오도록 설계합니다.</p></div><div class="vs2">' +
           '<div><small>Outbound · 기존 방식</small><h3>바이어를 찾아가는 방식</h3><ol><li>바이어 DB 확보</li><li>전화·메일로 제품 소개</li><li>답변 기다리기</li></ol></div>' +
           '<div class="on"><small>Inbound · MAKENOV AI</small><h3>관심 있는 바이어가 찾아오는 방식</h3><ol><li>MAKENOV AI 시장 적합도 분석</li><li>현지화한 자료로 제품 소개</li><li>관심 있는 바이어가 먼저 문의</li></ol></div></div></div></section>',
-          // recatch 세일즈 CRM 파란 띠 '더 적은 노력으로, 더 큰 성과를.' 4칸
+          // 기존 세일즈 CRM 파란 띠 '더 적은 노력으로, 더 큰 성과를.' 4칸
           b: '<section class="mb2"><div class="wrap"><h2>찾아가는 영업이 아니라,<br>찾아오게 만드는 영업.</h2><div class="g4">' +
              [['<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>', '<path d="M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6"/>', '모르는 곳에 보내는 메일 대신,', '관심 있는 바이어의<br>먼저 온 문의'],
               ['<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', '<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16l-5.4 3.2 1.3-6-4.5-4 6-.6z"/>', '감으로 고르는 시장 대신,', '데이터로 확인한<br>시장 적합도'],
@@ -1003,7 +1003,7 @@
           a: '<section class="bc"><div class="wrap"><div class="bx"><h2>우리 제품에 대한 관심이,<br>우리를 찾는 발걸음이 되도록</h2><div class="btns"><a class="p">상담 신청</a><a class="o" href="/ko/pricing/">요금 안내</a></div></div></div></section>',
           // rinda 마지막: 파란 띠 가운데 제목 + 버튼 2개
           b: '<section class="xb2"><div class="wrap"><h2>우리 제품에 대한 관심이,<br>우리를 찾는 발걸음이 되도록</h2><p>MAKENOV AI가 시장 적합도 분석부터 바이어 문의까지 함께합니다.</p><div class="btns"><a class="p">상담 신청</a><a class="o" href="/ko/pricing/">요금 안내</a></div></div></section>',
-          // recatch 마지막: 어두운 띠 + 왼쪽 큰 제목 + 큰 버튼 칸 2개
+          // 기존 마지막: 어두운 띠 + 왼쪽 큰 제목 + 큰 버튼 칸 2개
           c: '<section class="xc2"><div class="wrap"><h2>우리 제품에 대한 관심이,<br>우리를 찾는 발걸음이 되도록.</h2><div class="g2"><a class="a1"><b>상담 신청하기</b><span>제품과 목표를 알려 주시면 진행 방법을 안내드립니다.</span><i>↗</i></a><a class="a2" href="/ko/pricing/"><b>요금 확인하기</b><span>시장조사와 바이어 매칭 요금을 확인하세요.</span><i>↗</i></a></div></div></section>'
         }[XV];
         CSS2 += '\n' + [
@@ -1306,7 +1306,7 @@
           '<div class="bnav" aria-hidden="true"><div class="bn-t">' + new Array(33).join('<b>MAKENOV AI</b><i>✦</i>') /* 12/22 사장님: 띠는 모든 페이지 MAKENOV AI */ + '</div></div>' + // 12/22 사장님 "이거만 우르르 줄세워서 무한롤링"
 
           STEP.map(function (s) {
-            // 단계 단락 시안(12/22): ?step=b(rinda 좌우 교차)|c(recatch 'A 대신 B' 회색 판 + 떠 있는 카드), 기본 a
+            // 단계 단락 시안(12/22): ?step=b(rinda 좌우 교차)|c(기존 'A 대신 B' 회색 판 + 떠 있는 카드), 기본 a
             var SV = (location.search.match(/step=([abc])/) || [])[1] || 'c'; // 12/22 사장님 C 선택
             if (SV === 'b') return '<section class="sb2"><div class="wrap"><div class="tx"><span>' + s[0] + '</span><h2>' + s[1] + '</h2><p>' + s[2] + ' ' + s[6] + '</p><ul>' +
               s[7].map(function (c) { return '<li><b>' + c[0] + '</b>' + c[1] + '</li>'; }).join('') + '<li><b>' + s[4] + '</b>' + s[5] + '</li></ul><a class="p">상담 신청 →</a></div><div class="vz">' + s[3] + '</div></div></section>';

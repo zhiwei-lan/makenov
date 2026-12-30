@@ -1,5 +1,5 @@
 // 메이크노브 오버레이: 기술 소개 3단계 섹션 (11/22)
-// 리캐치 다이얼 레이아웃을 숨기고 같은 자리(order 4)에 넣는다.
+// 기존 다이얼 레이아웃을 숨기고 같은 자리(order 4)에 넣는다.
 // 레이아웃 = medi.soijeong.com 'How We Work' 요소(사용자 지정): 왼쪽 큰 상세 카드(제목·작은 그림 / 설명 문단) + 오른쪽 아이콘 세로 탭(활성 = 그라데이션)
 (function () {
   var HIDE = ['framer-1hbiqfw', 'framer-1m9tt1e', 'framer-1q9t115', 'framer-1cvtrda', 'framer-13mkp3h'];

@@ -1,4 +1,4 @@
-// 메이크노브 오버레이: 리캐치(Athena) 문의 폼을 걷어내고 메이크노브 폼으로 교체 (11/22)
+// 메이크노브 오버레이: 기존(Athena) 문의 폼을 걷어내고 메이크노브 폼으로 교체 (11/22)
 // '상담 신청' → 상담 신청 폼 / '소개서 다운받기' → 소개서 받기 폼
 // 아직 받을 곳(서버·시트)이 연결되지 않아 제출하면 완료 화면만 보여준다
 (function () {
@@ -120,8 +120,8 @@
     setTimeout(function () { var f = form.querySelector('input'); if (f) f.focus(); }, 60);
   }
 
-  // 버튼 클릭을 리캐치 처리보다 먼저(캡처 단계) 가로채기
-  // 12/20: 리캐치(Framer) 버튼은 click 이 아니라 pointerdown/Enter 로 옛 문의창을 열어서, 누름 단계부터 막는다
+  // 버튼 클릭을 기존 처리보다 먼저(캡처 단계) 가로채기
+  // 12/20: 기존(Framer) 버튼은 click 이 아니라 pointerdown/Enter 로 옛 문의창을 열어서, 누름 단계부터 막는다
   function kindOf(e) {
     if (!e.target || !e.target.closest || e.target.closest('.mkf-dim,.mk-foot,.mk-nav,.mk-mnav')) return null;
     // 클릭한 곳에서 위로 올라가며 '버튼 글자와 정확히 같은' 요소를 찾는다 (헤더 전체 같은 큰 영역에 반응하던 문제 수정, 11/22)
@@ -157,7 +157,7 @@
 
   if (!document.getElementById('mkf-css')) { var st = document.createElement('style'); st.id = 'mkf-css'; st.textContent = CSS; document.head.appendChild(st); }
 
-  // 안전망(11/22): 어떤 경로로든 리캐치 Athena 폼이 화면에 뜨면 숨기고 메이크노브 폼을 연다
+  // 안전망(11/22): 어떤 경로로든 기존 Athena 폼이 화면에 뜨면 숨기고 메이크노브 폼을 연다
   function killAthena() {
     var hit = Array.prototype.find.call(document.querySelectorAll('h1,h2,h3,h4,p,div,span'), function (e) {
       return e.childElementCount === 0 && /Athena\s*가 우리 회사에 적합할까요|아테나 컨설턴트가|문의 양식을|불러오고 있어요/.test(e.textContent) && !e.closest('.mkf-dim');

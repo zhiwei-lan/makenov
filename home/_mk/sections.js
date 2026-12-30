@@ -71,12 +71,12 @@
     if (rib) Array.prototype.forEach.call(rib.querySelectorAll('p,span'), function (e) {
       if (e.childElementCount === 0 && getComputedStyle(e).color === 'rgb(87, 154, 255)') e.style.setProperty('color', '#3fd0ac', 'important');
     });
-    // 11/22 남은 리캐치 링크 정리: 리본 카드 → How We Work 탭, 로그인 → kr.makenov.com
+    // 11/22 남은 기존 링크 정리: 리본 카드 → How We Work 탭, 로그인 → kr.makenov.com
     // 12/28 리본 카드 링크가 없는 페이지(/ko/growth·/ko/marketing)로 바뀌어 있어 data-mk-tab(1·2)도 받는다
-    Array.prototype.forEach.call(document.querySelectorAll('a[href*="recatch.cc"], a[data-mk-tab]'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="go=growth"], a[href*="go=marketing"], a[data-mk-tab]'), function (a) {
       var h = a.getAttribute('href') || '';
-      if (/app\.recatch\.cc\/login/.test(h)) { a.href = 'https://kr.makenov.com/mypage.html'; a.target = '_blank'; a.rel = 'noopener'; return; }
-      var tab = a.dataset.mkTab ? +a.dataset.mkTab : /\/ko\/growth/.test(h) ? 1 : /\/ko\/marketing/.test(h) ? 2 : -1;
+      
+      var tab = a.dataset.mkTab ? +a.dataset.mkTab : /go=growth/.test(h) ? 1 : /go=marketing/.test(h) ? 2 : -1;
       if (tab < 0 || a.dataset.mkFixed) return;
       a.dataset.mkFixed = '1';
       a.removeAttribute('target');
@@ -234,7 +234,7 @@
     // 11/22 무한 리본 카드 3장이 너무 작다(사용자) → 위치는 두고 크기만 1.5배 (scale 속성이라 Framer transform과 안 겹침)
     '.framer-1eibjx8 .framer-13l1xqf,.framer-1eibjx8 .framer-1xqtx6b,.framer-1eibjx8 .framer-1wtk5ar{scale:1.35;transform-origin:center bottom;z-index:5}' +
     // 11/25 "이거 가리자나": 확대한 CRM 카드와 AI 카드가 겹쳐서 서로 떨어뜨림
-    // 11/25 "모션 레퍼 페이지랑 완전 같네": 리캐치 모션(단어 블러 등장·카드 페이드업)을 끄고 다른 모션으로
+    // 11/25 "모션 레퍼 페이지랑 완전 같네": 기존 모션(단어 블러 등장·카드 페이드업)을 끄고 다른 모션으로
     '.framer-1eibjx8 .framer-14cpnfw span{opacity:1!important;filter:none!important;transform:none!important}' +
     '.framer-1eibjx8 .framer-14cpnfw p{clip-path:inset(0 100% 0 0);transform:translateX(-14px);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1),transform 1.1s cubic-bezier(.65,0,.35,1)}' +
     '.framer-1eibjx8 .framer-14cpnfw p:nth-of-type(2){transition-delay:.25s}.framer-1eibjx8 .framer-14cpnfw p:nth-of-type(3){transition-delay:.5s}' +
